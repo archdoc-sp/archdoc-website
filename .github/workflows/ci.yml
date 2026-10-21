@@ -25,9 +25,12 @@ jobs:
           path: archdoc-website
 
       # The engine is public, so its files can be checked; the platform's are private, and are not.
+      # Its branch is this one's — develop against develop, main against main, a pull request
+      # against the branch it targets: the engine's main lags develop until a release is merged.
       - uses: actions/checkout@v4
         with:
           repository: cruzambrociogl/archdoc
+          ref: ${{ github.base_ref || github.ref_name }}
           path: archdoc
 
       - name: Links
