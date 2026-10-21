@@ -1,0 +1,7 @@
+# Build output and machine-local files
+node_modules/
+dist/
+.astro/
+.env
+*.local
+.DS_Store
