@@ -4,9 +4,10 @@ The static site at archdoc's root domain: what archdoc is, how it works, the gal
 Astro, with Starlight for the docs. Private and closed. One of three repositories — the map and the
 plan live in `../archdoc-platform` (`WORKSPACE.md`).
 
-**Phase:** nothing built. The website is not part of the development-environment phase; it is
-planned in `../archdoc-platform/docs/platform-plan.md` §7, "The website", and designed in a Claude
-Design round of its own.
+**Phase:** no site yet — only its records, which CI checks (links, and the engine files they name).
+The website is not part of the development-environment phase; it is planned in
+`../archdoc-platform/docs/platform-plan.md` §7, "The website", and designed in a Claude Design round
+of its own.
 
 ---
 
