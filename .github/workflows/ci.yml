@@ -29,7 +29,7 @@ jobs:
       # against the branch it targets: the engine's main lags develop until a release is merged.
       - uses: actions/checkout@v4
         with:
-          repository: cruzambrociogl/archdoc
+          repository: archdoc-sp/archdoc
           ref: ${{ github.base_ref || github.ref_name }}
           path: archdoc
 
