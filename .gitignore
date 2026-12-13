@@ -1,0 +1,11 @@
+# Build output and machine-local files
+node_modules/
+dist/
+.astro/
+.env
+*.local
+.DS_Store
+
+# archdoc's own output, when it is pointed at this repository — not kept until it reads well
+/.archdoc/
+/docs/architecture/

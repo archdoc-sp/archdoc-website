@@ -1,0 +1,57 @@
+name: CI
+
+# platform-plan step 8. The website has no site yet — only its records — so for now CI checks what
+# they point at: their links, and the engine's files they name. The build joins when there is one.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  references:
+    name: Links and references
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archdoc-website
+
+      # The engine is public, so its files can be checked; the platform's are private, and are not.
+      # Its branch is this one's — develop against develop, main against main, a pull request
+      # against the branch it targets: the engine's main lags develop until a release is merged.
+      - uses: actions/checkout@v4
+        with:
+          repository: cruzambrociogl/archdoc
+          ref: ${{ github.base_ref || github.ref_name }}
+          path: archdoc
+
+      - name: Links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress 'archdoc-website/**/*.md'
+          fail: true
+
+      - name: The engine's files the documents name exist
+        working-directory: archdoc-website
+        run: |
+          # Named before they exist, on purpose: the user documentation is planned (PROGRESS.md, Docs).
+          planned="../archdoc/docs/user/"
+          missing=""
+          for ref in $(git ls-files '*.md' | xargs grep -ohE '`\.\./archdoc/[^` ]+`' | tr -d '`' | sed 's/[§#:,].*$//' | sort -u); do
+            case " $planned " in *" $ref "*) continue ;; esac
+            [ -e "$ref" ] || missing="$missing  $ref\n"
+          done
+          if [ -n "$missing" ]; then
+            echo "The documents name engine files that do not exist:"
+            printf "%b" "$missing"
+            exit 1
+          fi
+          echo "Every engine file the documents name exists."
